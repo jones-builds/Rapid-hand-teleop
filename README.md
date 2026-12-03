@@ -7,7 +7,7 @@ driven by **Apple Vision Pro** hand tracking.
 
 Built at the **MAARS Lab, Purdue University** (Fall 2026) by **Jones Soosai Rathinam** and **Abel Guillen**.
 
-📄 **Project website:** [jones-builds.github.io/rapid-hand-teleop](https://jones-builds.github.io/rapid-hand-teleop/) (served from [`docs/`](docs/))
+📄 **Project website:** [jones-builds.github.io/Rapid-hand-teleop](https://jones-builds.github.io/Rapid-hand-teleop/) (served from [`docs/`](docs/))
 
 ![Both RAPID Hands](media/build/14-both-hands.jpg)
 
