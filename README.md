@@ -11,6 +11,19 @@ Built at the **MAARS Lab, Purdue University** (Fall 2026) by **Jones Soosai Rath
 
 ![Both RAPID Hands](media/build/14-both-hands.jpg)
 
+## Videos
+
+| Inside the Vision Pro | From the outside |
+|---|---|
+| [![Vision Pro POV](docs/assets/video/teleop-visionpro-pov.jpg)](docs/assets/video/teleop-visionpro-pov.mp4) | [![Outside view](docs/assets/video/teleop-outside-1.jpg)](docs/assets/video/teleop-outside-1.mp4) |
+
+More clips: [seated teleop](docs/assets/video/teleop-outside-2.mp4) ·
+[bimanual demo](docs/assets/video/demo-bimanual.mp4) ·
+[finger sequence](docs/assets/video/demo-right-hand-fingers.mp4) ·
+[gestures](docs/assets/video/demo-right-hand-gestures.mp4) ·
+[grasping a bar](docs/assets/video/demo-grasp-bar.mp4) — or watch them all on the
+[project website](https://jones-builds.github.io/rapid-hand-teleop/#videos).
+
 ---
 
 ## Highlights
@@ -45,6 +58,7 @@ rapid-hand-teleop/
 │   ├── cad/            # SolidWorks parts/assembly, STEP, STL
 │   └── README.md       # bill of materials, wiring, motor ID map
 ├── media/build/        # build photos
+├── docs/assets/video/  # teleop + demo videos (H.264, 720p)
 ├── reports/            # weekly lab reports (Sep–Nov 2026)
 └── docs/               # project website (GitHub Pages)
 ```
