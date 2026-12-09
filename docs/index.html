@@ -182,6 +182,17 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .res .bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.res .bar i{display:block;height:100%;background:var(--red);border-radius:7px}
 .res .row b{text-align:right;font-variant-numeric:tabular-nums}
 .fsvg{width:100%;height:auto;max-height:230px}
+.cam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px);background:var(--card);border-radius:18px;padding:clamp(14px,2.5vw,24px)}
+@media(max-width:860px){.cam{grid-template-columns:1fr}}
+.cv{position:relative;aspect-ratio:4/3;background:#111;border-radius:14px;overflow:hidden}
+.cv video,.cv canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cv .ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;text-align:center;color:#eee;background:linear-gradient(160deg,#1b1d20,#2a1210)}
+.cv .ov p{margin:0;font-size:14.5px;color:#cfcac4;max-width:34ch}
+.cv .ov button{background:var(--red);color:#fff;border-color:var(--red);font-weight:600;padding:0 22px}
+.rb h4{margin:0 0 6px;font:600 15px Inter,sans-serif}.rb .stat{font-size:14px;color:var(--mute);min-height:1.5em}
+.rsvg{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px}
+.tk{width:100%;margin-top:10px;font-size:14px}.tk td,.tk th{padding:5px 6px}.tk td.n{min-width:48px}
+details.alt{margin-top:16px}details.alt summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 </style>
 <section class="band" id="teleop"><div class="wrap">
   <h2>Vision Pro teleoperation: your knuckle angle becomes a motor tick in 20 ms</h2>
@@ -193,7 +204,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div><b>Retarget</b><span>Lerp open → close ticks, clamp to the calibrated range</span></div>
     <div><b>Drive</b><span>EMA α = 0.35, GroupSyncWrite at 50 Hz on both buses</span></div>
   </div>
-  <h3>Try the retargeting yourself</h3>
+  <h3>Teleoperate it with your own hand</h3>
+  <p>Hold one hand up to your webcam. A hand tracker running in your browser finds 21 joints, and the panel on the right runs the same angle → curl ratio → clamped motor tick math as our Vision Pro code, using our real calibration tables. Your video never leaves your device.</p>
+  <div class="cam">
+    <div class="cv" id="cvw"><video id="cvid" playsinline muted></video><canvas id="ccan"></canvas>
+      <div class="ov" id="cov"><button id="cstart">Start camera</button><p id="cmsg">Works best in Chrome or Edge on a laptop. Keep your whole hand in view, palm toward the camera.</p></div>
+    </div>
+    <div class="rb">
+      <div class="seg" role="group" aria-label="Calibration to use" style="margin-top:0"><button id="tR" aria-pressed="true">Right hand table</button><button id="tL" aria-pressed="false">Left hand table</button></div>
+      <svg class="rsvg" id="rsv" viewBox="0 0 500 250" aria-label="Robot finger poses"></svg>
+      <div class="stat" id="rstat">Waiting for camera…</div>
+      <div class="scroll"><table class="tk"><thead><tr><th>Finger</th><th class="n">MCP-A</th><th class="n">MCP-B</th><th class="n">PIP</th><th class="n">DIP</th></tr></thead><tbody id="tkb"></tbody></table></div>
+    </div>
+  </div>
+  <details class="alt"><summary>No webcam? Try it with sliders</summary>
   <div class="sim">
     <div>
       <label>Finger <select id="sf" aria-label="Finger"></select><span></span></label>
@@ -205,20 +229,24 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="res" id="res" aria-live="polite"></div>
   </div>
   <p style="color:var(--mute);font-size:14.5px">Uses the real right-hand calibration table and the same formulas as <code>hand_config.py</code>. Both MCP motors follow the MCP ratio.</p>
+  </details>
 </div></section>
 
 <style>
 .vfeat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
 .vgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:16px}
 .vc{margin:0}.vc video{width:100%;display:block;border-radius:14px;background:#000}
-.vfeat video{aspect-ratio:16/9;object-fit:cover}.vgrid video{aspect-ratio:9/16;object-fit:cover}
+.vfeat video{aspect-ratio:16/9;object-fit:cover}
+.sync video{cursor:pointer}.sbar{display:flex;align-items:center;gap:14px;margin-top:12px}.sbar input{flex:1;accent-color:var(--red);height:32px}.sbar span{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap;font-size:14px}.sbar button{background:var(--red);color:#fff;border-color:var(--red);font-weight:600;white-space:nowrap}.vgrid video{aspect-ratio:9/16;object-fit:cover}
 .vc figcaption{margin-top:8px;font-size:15px}.vc figcaption b{display:block;font-family:Archivo,sans-serif}.vc figcaption span{color:var(--mute);font-size:14px}
 @media(max-width:1000px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.vgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:640px){.vfeat{grid-template-columns:1fr}}
 </style>
 <section class="band" id="videos" style="background:var(--card)"><div class="wrap">
   <h2>See it run: the operator's view and the robot's view</h2>
-  <p>Left: what I see inside Apple Vision Pro, with the tracked hand joints overlaid. Right: the same teleoperation from the outside, both hands following mine in real time.</p>
-  <div class="vfeat" id="vf"></div>
+  <p>Left: what I see inside Apple Vision Pro, with the tracked hand joints overlaid. Right: the same moment from the outside, both robot hands following mine. The two recordings are synced, so one play button runs both.</p>
+  <div class="vfeat sync"><figure class="vc"><video id="s1" src="assets/video/teleop-visionpro-main.mp4" poster="assets/video/teleop-visionpro-main.jpg" muted playsinline preload="metadata"></video><figcaption><b>Inside the Vision Pro</b><span>Tracked joints from avp_stream drive both hands</span></figcaption></figure>
+  <figure class="vc"><video id="s2" src="assets/video/teleop-outside-main.mp4" poster="assets/video/teleop-outside-main.jpg" muted playsinline preload="metadata"></video><figcaption><b>From the outside</b><span>Bimanual teleop at 50 Hz</span></figcaption></figure></div>
+  <div class="sbar"><button id="sp" aria-label="Play both videos">▶ Play both</button><input id="ss" type="range" min="0" max="1000" value="0" aria-label="Seek both videos"><span id="st">0:00</span></div>
   <h3 style="margin-top:34px">Demos</h3>
   <div class="vgrid" id="vg"></div>
   <h3 style="margin-top:34px">Earlier teleop sessions</h3>
@@ -338,16 +366,80 @@ function sim(){const f=sf.value,sp=f==="Thumb"?SP.Thumb:SP.F,ang=["aM","aP","aD"
 const DM=[["Count 1–5 and 1–10","Single hand counts to five; both hands together count to ten.","right_hand_demos.py · bimanual_demos.py"],["Sine-wave ripple","Phase-shifted flexion rolling across all four fingers.","right_hand_demos.py · left_demos_v2.py"],["Tip-pinch ladder","Thumb meets each fingertip in turn.","right_hand_demos.py · left_demos_v3.py"],["Tripod and key pinch","Precision tripod pinch and lateral key pinch grasps.","left_gestures.py · left_demos_v2.py"],["Finger gaiting","Fingers take turns lifting and placing.","left_demos_v2.py"],["Piano arpeggio and trill","Fast sequential finger taps.","left_demos_v3.py"],["Rock-paper-scissors","Gesture set built from the open and close tables.","left_demos_v3.py"],["Mirrored grasp","Both hands close in mirror image over two buses at once.","bimanual_demos.py"],["Bimanual handover","An object passes from one hand to the other.","bimanual_demos.py"]];
 document.getElementById('dm').innerHTML=DM.map(([t,p,f])=>`<div><h3>${esc(t)}</h3><p>${esc(p)}</p><p style="margin-top:8px"><code>${esc(f)}</code></p></div>`).join('');
 
-const VF=[["teleop-visionpro-main","Inside the Vision Pro","Tracked joints from avp_stream drive both hands"],["teleop-outside-main","From the outside","Bimanual teleop at 50 Hz"]];
 const VE=[["teleop-visionpro-pov","Inside the Vision Pro (earlier test)","First bimanual sessions in the lab"],["teleop-outside-1","From the outside (earlier test)","First bimanual sessions in the lab"]];
 const VG=[["demo-bimanual-2","Both hands together","Scripted two-hand sequence"],["teleop-outside-2","Seated teleop","Teleoperating from the bench"],["demo-bimanual","Bimanual demo (earlier)","First two-hand sequence"],["demo-right-hand-fingers","Finger sequence","Each finger through its calibrated range"],["demo-right-hand-gestures","Gestures","Pinches and poses from the demo library"],["demo-grasp-bar","Grasping a bar","Power grasp on an aluminium extrusion"]];
 const vc=([f,t,c])=>`<figure class="vc"><video src="assets/video/${f}.mp4" poster="assets/video/${f}.jpg" controls muted playsinline preload="none"></video><figcaption><b>${esc(t)}</b><span>${esc(c)}</span></figcaption></figure>`;
-document.getElementById('vf').innerHTML=VF.map(vc).join('');document.getElementById('ve').innerHTML=VE.map(vc).join('');document.getElementById('vg').innerHTML=VG.map(vc).join('');
+document.getElementById('ve').innerHTML=VE.map(vc).join('');document.getElementById('vg').innerHTML=VG.map(vc).join('');
 
 const GL=[["24-final-hand-back","Final build, back of hand"],["26-final-hand-palm","Final build, palm side"],["25-final-hand-back-angle","Final build, wiring"],["22-right-hand-closeup","Right hand, closeup"],["14-both-hands","Both hands, November"],["19-right-hand-rebuilt","Rebuilt with bearings"],["20-right-hand-power-test","Bench supply test"],["21-left-hand-final","Left hand on its stand"],["18-inner-wire-routing","Inner wire routing"],["09-right-hand-wired","Right hand wired"],["07-daisy-chain-wiring","Daisy chain"],["05-new-fingers-bearings","Fingers with bearings"],["03-fingers-assembled","Fingers before the palm"],["15-left-hand-build","Left hand assembly"],["12-calibration-board-slicing","Calibration board in the slicer"],["13-stand-slicing","Stand in the slicer"]];
 const gal=document.getElementById('gal');gal.innerHTML=GL.map(([i,c])=>`<figure><img loading="lazy" src="assets/img/${i}.jpg" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('');
 const step=d=>gal.scrollBy({left:d*(gal.querySelector('figure').offsetWidth+14),behavior:'smooth'});
 document.getElementById('gp').onclick=()=>step(-1);document.getElementById('gn').onclick=()=>step(1);gal.onkeydown=e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)};
+
+
+const s1=document.getElementById('s1'),s2=document.getElementById('s2'),sp=document.getElementById('sp'),ss=document.getElementById('ss'),st=document.getElementById('st');
+const fmt=t=>{t=Math.max(0,t|0);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+let syncRaf=0;
+const syncTick=()=>{const d=s2.duration||0;if(Math.abs(s1.currentTime-s2.currentTime)>0.15&&s1.readyState>1)s1.currentTime=s2.currentTime;if(d){ss.value=Math.round(s2.currentTime/d*1000);st.textContent=fmt(s2.currentTime)+' / '+fmt(d)}if(!s2.paused)syncRaf=requestAnimationFrame(syncTick)};
+const setBtn=()=>{sp.textContent=s2.paused?'▶ Play both':'❚❚ Pause'};
+const toggle=async()=>{if(s2.paused){s1.currentTime=s2.currentTime;try{await Promise.all([s1.play(),s2.play()])}catch(_){}cancelAnimationFrame(syncRaf);syncTick()}else{s1.pause();s2.pause()}setBtn()};
+sp.onclick=toggle;s1.onclick=toggle;s2.onclick=toggle;
+s2.onended=()=>{s1.pause();setBtn()};
+s2.onloadedmetadata=()=>{st.textContent='0:00 / '+fmt(s2.duration)};
+ss.oninput=()=>{const d=s2.duration||0;if(!d)return;const t=ss.value/1000*d;s2.currentTime=t;s1.currentTime=t;st.textContent=fmt(t)+' / '+fmt(d)};
+
+const CH={Thumb:[0,1,2,3,4],Index:[0,5,6,7,8],Middle:[0,9,10,11,12],Ring:[0,13,14,15,16],Pinky:[0,17,18,19,20]};
+const FN=["Thumb","Index","Middle","Ring","Pinky"];
+const ang=(a,b,c)=>{const u=[b.x-a.x,b.y-a.y,b.z-a.z],v=[c.x-b.x,c.y-b.y,c.z-b.z],nu=Math.hypot(...u),nv=Math.hypot(...v);if(nu<1e-6||nv<1e-6)return 0;return Math.acos(Math.max(-1,Math.min(1,(u[0]*v[0]+u[1]*v[1]+u[2]*v[2])/(nu*nv))))*180/Math.PI};
+let tab="R",ema=null,lastTxt=0;
+const tR=document.getElementById('tR'),tL=document.getElementById('tL');
+const setTab=x=>{tab=x;tR.setAttribute('aria-pressed',x==="R");tL.setAttribute('aria-pressed',x==="L");drawRobot(ema||FN.map(()=>[0,0,0]),true)};
+tR.onclick=()=>setTab("R");tL.onclick=()=>setTab("L");
+function drawRobot(R,force){
+ const svg=document.getElementById('rsv');let g='';
+ FN.forEach((f,i)=>{const x=40+i*100,th=f==="Thumb",L=th?[42,34,28]:[52,40,30],mx=[85,95,75];let px=x,py=165,a=0;
+  g+=`<rect x="${x-24}" y="165" width="70" height="16" rx="6" fill="var(--org)" opacity=".85"/>`;
+  const pts=[[px,py]];R[i].forEach((r,k)=>{a+=r*mx[k]*Math.PI/180;px+=L[k]*Math.sin(a);py-=L[k]*Math.cos(a);pts.push([px,py])});
+  pts.slice(1).forEach((p,k)=>{g+=`<line x1="${pts[k][0].toFixed(1)}" y1="${pts[k][1].toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="var(--red)" stroke-width="${17-k*3}" stroke-linecap="round"/>`});
+  pts.slice(0,3).forEach(p=>{g+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="var(--ink)"/>`});
+  g+=`<text x="${x+11}" y="246" text-anchor="middle" style="font:500 12px Inter,sans-serif;fill:var(--mute)">${f}</text>`});
+ svg.innerHTML=g;
+ const now=performance.now();if(!force&&now-lastTxt<80)return;lastTxt=now;
+ const h=H[tab];document.getElementById('tkb').innerHTML=FN.map((f,i)=>{const ids=h.f[f],rr=[R[i][0],R[i][0],R[i][1],R[i][2]];return `<tr><td>${f}</td>`+ids.map((id,k)=>`<td class="n" title="ID ${id}">${lerp(h.o[id],h.c[id],rr[k])}</td>`).join('')+'</tr>'}).join('');
+}
+drawRobot(FN.map(()=>[0,0,0]),true);
+const LINKS=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+document.getElementById('cstart').onclick=async()=>{
+ const msg=document.getElementById('cmsg'),btn=document.getElementById('cstart'),stat=document.getElementById('rstat');
+ btn.disabled=true;msg.textContent='Loading the hand tracker (about 10 MB, first time only)…';
+ let lm,stream;
+ try{
+  const mp=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs');
+  const fs=await mp.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm');
+  const opt=d=>({baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:d},runningMode:'VIDEO',numHands:1});
+  try{lm=await mp.HandLandmarker.createFromOptions(fs,opt('GPU'))}catch(_){lm=await mp.HandLandmarker.createFromOptions(fs,opt('CPU'))}
+ }catch(e){msg.textContent='Could not load the hand tracker. Check your connection and try again.';btn.disabled=false;return}
+ msg.textContent='Allow camera access when your browser asks.';
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false})}
+ catch(e){msg.textContent='Camera not available or permission denied. You can still try the sliders below.';btn.disabled=false;return}
+ const v=document.getElementById('cvid'),cv=document.getElementById('ccan'),cx=cv.getContext('2d');
+ v.srcObject=stream;await v.play();document.getElementById('cov').style.display='none';
+ let lastT=-1;
+ const loop=()=>{
+  if(v.currentTime!==lastT&&v.videoWidth){lastT=v.currentTime;
+   cv.width=v.videoWidth;cv.height=v.videoHeight;cx.clearRect(0,0,cv.width,cv.height);
+   const r=lm.detectForVideo(v,performance.now());
+   if(r.landmarks&&r.landmarks.length){const P=r.landmarks[0],W=(r.worldLandmarks&&r.worldLandmarks[0])||P;
+    cx.strokeStyle='#ffffffcc';cx.lineWidth=3;LINKS.forEach(([i,j])=>{cx.beginPath();cx.moveTo(P[i].x*cv.width,P[i].y*cv.height);cx.lineTo(P[j].x*cv.width,P[j].y*cv.height);cx.stroke()});
+    cx.fillStyle='#ff6b1f';P.forEach(q=>{cx.beginPath();cx.arc(q.x*cv.width,q.y*cv.height,4,0,7);cx.fill()});
+    const R=FN.map(f=>{const c=CH[f].map(i=>W[i]),m=ang(c[0],c[1],c[2]),pp=ang(c[1],c[2],c[3]),d=ang(c[2],c[3],c[4]),s=f==="Thumb"?SP.Thumb:SP.F;return [clip((m-s[0][0])/s[0][1]),clip((pp-s[1][0])/s[1][1]),clip((d-s[2][0])/s[2][1])]});
+    ema=ema?ema.map((row,i)=>row.map((x,k)=>0.35*R[i][k]+0.65*x)):R;
+    drawRobot(ema);stat.textContent='Tracking · EMA α = 0.35 · '+(tab==="R"?'right hand IDs 0–19':'left hand IDs 21–40');
+   }else stat.textContent='No hand in view';
+  }
+  requestAnimationFrame(loop)};
+ loop();
+};
 
 document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);e.target.textContent="Copied"}catch(_){e.target.textContent="Select and copy"}setTimeout(()=>e.target.textContent="Copy",1600)};
 
