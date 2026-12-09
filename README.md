@@ -5,9 +5,9 @@ Two 20-DOF **RAPID Hands** (40 DYNAMIXEL servos total) built from the open-sourc
 left hand, custom calibration tooling, scripted dexterity demos, and real-time 50 Hz teleoperation
 driven by **Apple Vision Pro** hand tracking.
 
-Built at the **MAARS Lab, Purdue University** (Fall 2026) by **Jones Soosai Rathinam** and **Abel Guillen**.
+Built at the **MARS Lab, Purdue University** (Fall 2026) by **Jones Soosai Rathinam** and **Abel Guillen**.
 
-📄 **Project website:** [jones-builds.github.io/rapid-hand-teleop](https://jones-builds.github.io/rapid-hand-teleop/) (served from [`docs/`](docs/))
+📄 **Project website:** [jones-builds.github.io/Rapid-hand-teleop](https://jones-builds.github.io/Rapid-hand-teleop/) (served from [`docs/`](docs/))
 
 ![Both RAPID Hands](media/build/14-both-hands.jpg)
 
@@ -15,14 +15,16 @@ Built at the **MAARS Lab, Purdue University** (Fall 2026) by **Jones Soosai Rath
 
 | Inside the Vision Pro | From the outside |
 |---|---|
-| [![Vision Pro POV](docs/assets/video/teleop-visionpro-pov.jpg)](docs/assets/video/teleop-visionpro-pov.mp4) | [![Outside view](docs/assets/video/teleop-outside-1.jpg)](docs/assets/video/teleop-outside-1.mp4) |
+| [![Vision Pro POV](docs/assets/video/teleop-visionpro-main.jpg)](docs/assets/video/teleop-visionpro-main.mp4) | [![Outside view](docs/assets/video/teleop-outside-main.jpg)](docs/assets/video/teleop-outside-main.mp4) |
 
-More clips: [seated teleop](docs/assets/video/teleop-outside-2.mp4) ·
+More clips: [both hands together](docs/assets/video/demo-bimanual-2.mp4) ·
+[seated teleop](docs/assets/video/teleop-outside-2.mp4) ·
 [bimanual demo](docs/assets/video/demo-bimanual.mp4) ·
 [finger sequence](docs/assets/video/demo-right-hand-fingers.mp4) ·
 [gestures](docs/assets/video/demo-right-hand-gestures.mp4) ·
-[grasping a bar](docs/assets/video/demo-grasp-bar.mp4) — or watch them all on the
-[project website](https://jones-builds.github.io/rapid-hand-teleop/#videos).
+[grasping a bar](docs/assets/video/demo-grasp-bar.mp4) ·
+earlier sessions: [inside](docs/assets/video/teleop-visionpro-pov.mp4), [outside](docs/assets/video/teleop-outside-1.mp4) — or watch them all on the
+[project website](https://jones-builds.github.io/Rapid-hand-teleop/#videos).
 
 ---
 
@@ -111,9 +113,11 @@ Streamer is not listening — force-quit it on the headset, reopen, press Start.
   (see that repository for its own license on the original CAD).
 - Vision Pro streaming: [`avp_stream` / VisionProTeleop](https://github.com/Improbable-AI/VisionProTeleop).
 - Motor SDK: [ROBOTIS DynamixelSDK](https://github.com/ROBOTIS-GIT/DynamixelSDK).
-- Build, mirroring, calibration, control and teleop code: Jones Soosai Rathinam & Abel Guillen, MAARS Lab, Purdue.
+- Build, mirroring, calibration, control and teleop code: Jones Soosai Rathinam & Abel Guillen, MARS Lab, Purdue.
 
 ## License
 
-Code in `software/` is released under the MIT License (see [`LICENSE`](LICENSE)). CAD derived from
-the upstream RAPID-Hand project follows the upstream project's license.
+The code in `software/` is released under the **MIT License** (see [`LICENSE`](LICENSE)). In plain
+terms: anyone may use, copy or modify the code, including in their own projects, as long as they keep
+the copyright notice crediting the authors. It comes with no warranty. The CAD files that come from the
+original RAPID-Hand project follow that project's own license.

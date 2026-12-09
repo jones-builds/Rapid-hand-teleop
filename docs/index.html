@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RAPID Hand Project</title>
-<meta name="description" content="Two 20-DOF RAPID Hands with Apple Vision Pro teleoperation — MAARS Lab, Purdue University.">
+<meta name="description" content="Two 20-DOF RAPID Hands with Apple Vision Pro teleoperation — MARS Lab, Purdue University.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a confident engineering build log — precise, proud, readable.
    IDEA: the hand's own build sheet: red printed shells, white links, orange palm, black servos.
-   PICTURE: the real hand photo up top; an interactive motor-ID hand map and live 3D part viewer below.
+   PICTURE: the real hand photo up top; an interactive motor-ID hand map and video section below.
    COLOUR and TYPE: printed-red #d7261e dominant fields, white, ink #15171a, palm orange #ff6b1f accent; Archivo + Inter.
    LAYOUT: red hero band, figures strip, then sections with a sticky link row; gallery scroller at the end. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121315);--ink:light-dark(#15171a,#eceae6);--mute:light-dark(#5b5f66,#a3a6ab);--line:light-dark(#e4e2de,#2a2c30);--card:light-dark(#f6f4f1,#1b1d20);--red:#d7261e;--red2:light-dark(#b81e17,#ff4a3f);--org:#ff6b1f}
@@ -49,10 +49,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     <div>
       <h1>Two RAPID Hands, driven by your own hands</h1>
       <p>We built a pair of 20-DOF dexterous robotic hands from the open-source RAPID-Hand design, mirrored one into a left hand, calibrated all 40 servos, and teleoperated both in real time from Apple Vision Pro hand tracking.</p>
-      <div class="cta"><a href="https://github.com/jones-builds/rapid-hand-teleop">View the code on GitHub</a><a href="#teleop">How teleop works</a></div>
-      <p class="who">Jones Soosai Rathinam &amp; Abel Guillen · MAARS Lab, Purdue University · Fall 2026</p>
+      <div class="cta"><a href="https://github.com/jones-builds/Rapid-hand-teleop">View the code on GitHub</a><a href="#teleop">How teleop works</a></div>
+      <p class="who">Jones Soosai Rathinam &amp; Abel Guillen · MARS Lab, Purdue University · Fall 2026</p>
     </div>
-    <figure><video src="assets/video/hero-loop.mp4" poster="assets/video/hero-loop.jpg" autoplay muted loop playsinline aria-label="Jones teleoperating both RAPID Hands with Apple Vision Pro"></video></figure>
+    <figure><video src="assets/video/hero-loop.mp4" poster="assets/video/hero-loop.jpg" autoplay muted loop playsinline aria-label="Both RAPID Hands moving together"></video></figure>
   </div>
 </header>
 
@@ -66,7 +66,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .stats span{color:var(--mute);font-size:14.5px}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#build">Build log</a><a href="#hardware">Hardware</a><a href="#map">Motor map</a><a href="#calibration">Calibration</a><a href="#teleop">Teleop</a><a href="#videos">Videos</a><a href="#cad">3D parts</a><a href="#demos">Demos</a><a href="#gallery">Gallery</a><a href="#code">Code</a></div></nav>
+<nav class="nav"><div class="scroll"><a href="#build">Build log</a><a href="#hardware">Hardware</a><a href="#map">Motor map</a><a href="#calibration">Calibration</a><a href="#teleop">Teleop</a><a href="#videos">Videos</a><a href="#demos">Demos</a><a href="#gallery">Gallery</a><a href="#code">Code</a></div></nav>
 <section class="stats" aria-label="Key figures">
   <div><b>40</b><span>degrees of freedom across two hands</span></div>
   <div><b>4 Mbps</b><span>DYNAMIXEL Protocol 2.0 per bus</span></div>
@@ -148,7 +148,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
 <section class="band" id="map"><div class="wrap mapgrid">
   <div>
-    <h2>Every joint has an ID, and eleven needed more than one turn</h2>
+    <h2>Every joint has its own motor ID</h2>
     <p>Each finger uses four servos: two driving the MCP knuckle (flexion plus side-lean), one for the PIP and one for the DIP. Tap a motor to see its role. Orange outlines mark joints whose calibrated range crosses the 0–4095 tick boundary, which therefore run in Extended Position mode (Mode 4).</p>
     <div class="seg" role="group" aria-label="Choose hand"><button id="hR" aria-pressed="true">Right hand</button><button id="hL" aria-pressed="false">Left hand</button></div>
     <div class="info" id="info" aria-live="polite"></div>
@@ -209,34 +209,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 <style>
 .vfeat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
-.vgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:16px}
+.vgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:16px}
 .vc{margin:0}.vc video{width:100%;display:block;border-radius:14px;background:#000}
 .vfeat video{aspect-ratio:16/9;object-fit:cover}.vgrid video{aspect-ratio:9/16;object-fit:cover}
 .vc figcaption{margin-top:8px;font-size:15px}.vc figcaption b{display:block;font-family:Archivo,sans-serif}.vc figcaption span{color:var(--mute);font-size:14px}
-@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:640px){.vfeat{grid-template-columns:1fr}}
+@media(max-width:1000px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.vgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:640px){.vfeat{grid-template-columns:1fr}}
 </style>
 <section class="band" id="videos" style="background:var(--card)"><div class="wrap">
   <h2>See it run: the operator's view and the robot's view</h2>
-  <p>Left: what I see inside Apple Vision Pro, with the tracked hand joints overlaid. Right: teleop from the outside, both hands following mine in real time.</p>
+  <p>Left: what I see inside Apple Vision Pro, with the tracked hand joints overlaid. Right: the same teleoperation from the outside, both hands following mine in real time.</p>
   <div class="vfeat" id="vf"></div>
-  <h3 style="margin-top:34px">More teleop and scripted demos</h3>
+  <h3 style="margin-top:34px">Demos</h3>
   <div class="vgrid" id="vg"></div>
-</div></section>
-
-<style>
-.cad{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:24px;align-items:stretch}
-@media(max-width:820px){.cad{grid-template-columns:1fr}}
-#stlv{min-height:420px;border-radius:18px;background:radial-gradient(circle at 50% 35%,light-dark(#ffffff,#2a2c31),light-dark(#e9e6e1,#141518));overflow:hidden}
-#stlmsg{position:absolute;inset:auto 0 14px 0;text-align:center;color:var(--mute);font-size:14px}
-.parts{display:grid;gap:8px;align-content:start}.parts button{border-radius:12px;text-align:left;justify-content:flex-start}
-</style>
-<section class="band" id="cad" style="background:var(--card)"><div class="wrap">
-  <h2>Printed parts you can spin</h2>
-  <p>The STL files we printed and modified, straight from the repo. Drag to rotate, scroll or pinch to zoom.</p>
-  <div class="cad">
-    <div class="fig" id="stlv"><span id="stlmsg">Loading 3D viewer…</span></div>
-    <div class="parts" id="parts" role="group" aria-label="Choose a part"></div>
-  </div>
+  <h3 style="margin-top:34px">Earlier teleop sessions</h3>
+  <div class="vfeat" id="ve"></div>
 </div></section>
 
 <style>
@@ -287,7 +273,7 @@ python software/teleop/avp_bimanual_teleop.py</pre></div>
 
 <footer class="band"><div class="wrap two">
   <div><h2>Credits</h2><p>Mechanical design: <a href="https://github.com/SYSU-RoboticsLab/RAPID-Hand">RAPID-Hand</a> by SYSU Robotics Lab. Hand tracking: <a href="https://github.com/Improbable-AI/VisionProTeleop">VisionProTeleop / avp_stream</a>. Motors and SDK: ROBOTIS.</p></div>
-  <div><p>Build, mirroring, calibration, control and teleop by Jones Soosai Rathinam and Abel Guillen at the MAARS Lab, Purdue University. Code is MIT licensed.</p></div>
+  <div><p>Build, mirroring, calibration, control and teleop by Jones Soosai Rathinam and Abel Guillen at the MARS Lab, Purdue University. The code is open source under the MIT License: free to use and modify, as long as you credit us.</p></div>
 </div></footer>
 
 <script>
@@ -349,13 +335,14 @@ function sim(){const f=sf.value,sp=f==="Thumb"?SP.Thumb:SP.F,ang=["aM","aP","aD"
  const fs=document.getElementById('fs');fs.innerHTML=`<line x1="0" y1="160" x2="40" y2="160" stroke="var(--org)" stroke-width="22" stroke-linecap="round"/>`+pts.slice(1).map((p,i)=>`<line x1="${pts[i][0].toFixed(1)}" y1="${pts[i][1].toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="var(--red)" stroke-width="${18-i*3}" stroke-linecap="round"/>`).join('')+pts.slice(0,3).map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6" fill="var(--ink)"/>`).join('')}
 ["aM","aP","aD"].forEach(i=>document.getElementById(i).oninput=sim);sf.onchange=sim;sim();
 
-const DM=[["Count 1–5 and 1–10","Single hand counts to five; both hands together count to ten.","right_hand_demos.py · bimanual_demos.py"],["Sine-wave ripple","Phase-shifted flexion rolling across all four fingers.","right_hand_demos.py · left_demos_v2.py"],["Tip-pinch ladder","Thumb meets each fingertip in turn — the hardest calibration test.","right_hand_demos.py · left_demos_v3.py"],["Tripod and key pinch","Precision tripod pinch and lateral key pinch grasps.","left_gestures.py · left_demos_v2.py"],["Finger gaiting","Fingers take turns lifting, the basis of in-hand manipulation.","left_demos_v2.py"],["Piano arpeggio and trill","Fast sequential taps showing bus speed and settling time.","left_demos_v3.py"],["Rock-paper-scissors","Gesture set built from the open and close tables.","left_demos_v3.py"],["Mirrored grasp","Both hands close in mirror image over two buses at once.","bimanual_demos.py"],["Bimanual handover","An object passes from one hand to the other.","bimanual_demos.py"]];
+const DM=[["Count 1–5 and 1–10","Single hand counts to five; both hands together count to ten.","right_hand_demos.py · bimanual_demos.py"],["Sine-wave ripple","Phase-shifted flexion rolling across all four fingers.","right_hand_demos.py · left_demos_v2.py"],["Tip-pinch ladder","Thumb meets each fingertip in turn.","right_hand_demos.py · left_demos_v3.py"],["Tripod and key pinch","Precision tripod pinch and lateral key pinch grasps.","left_gestures.py · left_demos_v2.py"],["Finger gaiting","Fingers take turns lifting and placing.","left_demos_v2.py"],["Piano arpeggio and trill","Fast sequential finger taps.","left_demos_v3.py"],["Rock-paper-scissors","Gesture set built from the open and close tables.","left_demos_v3.py"],["Mirrored grasp","Both hands close in mirror image over two buses at once.","bimanual_demos.py"],["Bimanual handover","An object passes from one hand to the other.","bimanual_demos.py"]];
 document.getElementById('dm').innerHTML=DM.map(([t,p,f])=>`<div><h3>${esc(t)}</h3><p>${esc(p)}</p><p style="margin-top:8px"><code>${esc(f)}</code></p></div>`).join('');
 
-const VF=[["teleop-visionpro-pov","Inside the Vision Pro","Tracked joints from avp_stream drive both hands"],["teleop-outside-1","From the outside","Bimanual teleop at 50 Hz"]];
-const VG=[["teleop-outside-2","Seated teleop","Teleoperating from the bench"],["demo-bimanual","Bimanual demo","Scripted two-hand sequence"],["demo-right-hand-fingers","Finger sequence","Each finger through its calibrated range"],["demo-right-hand-gestures","Gestures","Pinches and poses from the demo library"],["demo-grasp-bar","Grasping a bar","Power grasp on an aluminium extrusion"]];
+const VF=[["teleop-visionpro-main","Inside the Vision Pro","Tracked joints from avp_stream drive both hands"],["teleop-outside-main","From the outside","Bimanual teleop at 50 Hz"]];
+const VE=[["teleop-visionpro-pov","Inside the Vision Pro (earlier test)","First bimanual sessions in the lab"],["teleop-outside-1","From the outside (earlier test)","First bimanual sessions in the lab"]];
+const VG=[["demo-bimanual-2","Both hands together","Scripted two-hand sequence"],["teleop-outside-2","Seated teleop","Teleoperating from the bench"],["demo-bimanual","Bimanual demo (earlier)","First two-hand sequence"],["demo-right-hand-fingers","Finger sequence","Each finger through its calibrated range"],["demo-right-hand-gestures","Gestures","Pinches and poses from the demo library"],["demo-grasp-bar","Grasping a bar","Power grasp on an aluminium extrusion"]];
 const vc=([f,t,c])=>`<figure class="vc"><video src="assets/video/${f}.mp4" poster="assets/video/${f}.jpg" controls muted playsinline preload="none"></video><figcaption><b>${esc(t)}</b><span>${esc(c)}</span></figcaption></figure>`;
-document.getElementById('vf').innerHTML=VF.map(vc).join('');document.getElementById('vg').innerHTML=VG.map(vc).join('');
+document.getElementById('vf').innerHTML=VF.map(vc).join('');document.getElementById('ve').innerHTML=VE.map(vc).join('');document.getElementById('vg').innerHTML=VG.map(vc).join('');
 
 const GL=[["24-final-hand-back","Final build, back of hand"],["26-final-hand-palm","Final build, palm side"],["25-final-hand-back-angle","Final build, wiring"],["22-right-hand-closeup","Right hand, closeup"],["14-both-hands","Both hands, November"],["19-right-hand-rebuilt","Rebuilt with bearings"],["20-right-hand-power-test","Bench supply test"],["21-left-hand-final","Left hand on its stand"],["18-inner-wire-routing","Inner wire routing"],["09-right-hand-wired","Right hand wired"],["07-daisy-chain-wiring","Daisy chain"],["05-new-fingers-bearings","Fingers with bearings"],["03-fingers-assembled","Fingers before the palm"],["15-left-hand-build","Left hand assembly"],["12-calibration-board-slicing","Calibration board in the slicer"],["13-stand-slicing","Stand in the slicer"]];
 const gal=document.getElementById('gal');gal.innerHTML=GL.map(([i,c])=>`<figure><img loading="lazy" src="assets/img/${i}.jpg" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('');
@@ -364,25 +351,7 @@ document.getElementById('gp').onclick=()=>step(-1);document.getElementById('gn')
 
 document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);e.target.textContent="Copied"}catch(_){e.target.textContent="Select and copy"}setTimeout(()=>e.target.textContent="Copy",1600)};
 
-const PARTS=[["F5","Finger link F5"],["F8","Finger link F8"],["T11","Thumb link T11"],["813","Link 813"],["5mmpin","5 mm pin"]];
-const pb=document.getElementById('parts');pb.innerHTML=PARTS.map(([f,n],i)=>`<button data-f="${f}" aria-pressed="${i===0}">${esc(n)}</button>`).join('');
-window.addEventListener('load',()=>{const v=document.getElementById('stlv'),msg=document.getElementById('stlmsg');
- if(!window.THREE||!THREE.STLLoader){msg.textContent="3D viewer could not load. STL files are in hardware/cad/stl.";return}
- const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.1,5000),r=new THREE.WebGLRenderer({antialias:true,alpha:true});
- r.setPixelRatio(Math.min(devicePixelRatio,2));v.appendChild(r.domElement);
- sc.add(new THREE.HemisphereLight(0xffffff,0x553322,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.8);dl.position.set(1,2,1.5);sc.add(dl);
- const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches;ctl.autoRotateSpeed=1.4;
- const mat=new THREE.MeshStandardMaterial({color:0xd7261e,roughness:.55,metalness:.05});let mesh=null;const ld=new THREE.STLLoader();
- const size=()=>{const w=v.clientWidth,h=v.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};const ro=new ResizeObserver(size);ro.observe(v);
- function load(f){msg.textContent="Loading "+f+"…";const show=g=>{if(mesh)sc.remove(mesh);g.computeVertexNormals();g.center();g.computeBoundingSphere();mesh=new THREE.Mesh(g,mat);mesh.rotation.x=-Math.PI/2;sc.add(mesh);
-   const R=g.boundingSphere.radius;cam.position.set(R*1.8,R*1.4,R*2.2);ctl.target.set(0,0,0);ctl.update();msg.textContent=""};const fail=()=>{msg.textContent="Could not load "+f+".STL"};
-   ld.load("assets/stl/"+f+".STL",show,undefined,()=>fetch("assets/stl/"+f+".b64.json").then(x=>x.json()).then(b=>{const bin=atob(b.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);show(ld.parse(u.buffer))}).catch(fail))}
- pb.querySelectorAll('button').forEach(b=>b.onclick=()=>{pb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));load(b.dataset.f)});
- (function loop(){requestAnimationFrame(loop);ctl.update();r.render(sc,cam)})();size();load("F5")});
 }
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 </body>
 </html>
